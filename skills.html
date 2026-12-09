@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skills &amp; Tools | AI, Web Design &amp; Commerce | AroraMedia</title>
+  <meta name="description" content="See the AI tools, web technologies and commerce skills Shiv Arora uses at AroraMedia, from ChatGPT and Google Flow to HTML, CSS and JavaScript." />
+  <meta name="author" content="Shiv Arora" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#F7F7F5" />
+  <style>html{background-color:#F7F7F5}</style>
+  <link rel="canonical" href="https://aihandler.netlify.app/skills" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='40' fill='%23202020'/%3E%3Cpath d='M100 40 L114 86 L160 100 L114 114 L100 160 L86 114 L40 100 L86 86 Z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" /></noscript>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AroraMedia" />
+  <meta property="og:title" content="Skills &amp; Tools | AroraMedia by Shiv Arora" />
+  <meta property="og:description" content="See the AI tools, web technologies and commerce skills Shiv Arora uses at AroraMedia, from ChatGPT and Google Flow to HTML, CSS and JavaScript." />
+  <meta property="og:url" content="https://aihandler.netlify.app/skills" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Skills &amp; Tools | AroraMedia by Shiv Arora" />
+  <meta name="twitter:description" content="See the AI tools, web technologies and commerce skills Shiv Arora uses at AroraMedia, from ChatGPT and Google Flow to HTML, CSS and JavaScript." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="logo-scene" aria-hidden="true">
+    <div class="logo-3d" id="logo-3d">
+      <div class="craft-ring ring-coral"></div>
+      <div class="craft-ring ring-amber"></div>
+      <div class="craft-ring ring-mint"></div>
+      <div class="craft-star"></div>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <a href="index.html" class="brand" title="ARORAMEDIA — BY SHIV ARORA">
+      <svg viewBox="0 0 200 200" class="brand-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AroraMedia logo">
+        <ellipse cx="100" cy="100" rx="68" ry="38" transform="rotate(35 100 100)" fill="none" stroke="#171717" stroke-width="16" />
+        <ellipse cx="100" cy="100" rx="68" ry="38" transform="rotate(-35 100 100)" fill="none" stroke="#737373" stroke-width="16" opacity="0.85" />
+        <ellipse cx="100" cy="100" rx="68" ry="38" transform="rotate(90 100 100)" fill="none" stroke="#A7A9AC" stroke-width="16" />
+        <path d="M100 72 L107 93 L128 100 L107 107 L100 128 L93 107 L72 100 L93 93 Z" fill="#171717" />
+      </svg>
+      <span>ARORAMEDIA</span>
+    </a>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+      <span class="nav-toggle-bars" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+    <div class="nav-menu" id="nav-menu">
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="skills.html" class="active">Skills</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Connect</a>
+      </nav>
+      <div class="nav-actions">
+        <form id="site-search-form" class="nav-search">
+          <input type="search" id="site-search-input" placeholder="Search skills, tools..." aria-label="Search site" />
+          <button type="submit" class="search-btn">Search</button>
+        </form>
+        <a href="contact.html" class="btn nav-cta">Start a Project</a>
+      </div>
+    </div>
+  </header>
+  <div id="search-results" class="search-results" hidden></div>
+
+  <main class="container">
+    <section class="hero card" style="padding: 36px 28px;">
+      <span class="badge">AroraMedia &middot; Capabilities &amp; Tools</span>
+      <h1>Skills &amp; Tools</h1>
+      <p style="margin-bottom: 0;">
+        An honest overview of the tools and capabilities I am developing through commerce coursework, self-initiated builds, and hands-on experimentation—focused on practical familiarity rather than exaggerated mastery.
+      </p>
+    </section>
+
+    <!-- Honest Tool & Skill-Level Breakdown -->
+    <section class="section">
+      <div class="card">
+        <div class="tech-groups" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+          <div class="tech-group">
+            <span class="work-label" style="margin-bottom: 10px;">Regularly Used</span>
+            <h3>Core AI Assistants</h3>
+            <p class="tech-note">Used daily for research, structured prompting, drafting, and problem-solving.</p>
+            <div class="tech-pills">
+              <span class="tech-pill">ChatGPT</span>
+              <span class="tech-pill">Gemini</span>
+              <span class="tech-pill">Claude</span>
+              <span class="tech-pill">Microsoft Copilot</span>
+            </div>
+          </div>
+
+          <div class="tech-group">
+            <span class="work-label" style="margin-bottom: 10px;">Actively Practicing</span>
+            <h3>Web &amp; Creative Tools</h3>
+            <p class="tech-note">Building practical familiarity through self-initiated projects and BE10X exercises.</p>
+            <div class="tech-pills">
+              <span class="tech-pill">HTML</span>
+              <span class="tech-pill">CSS</span>
+              <span class="tech-pill">JavaScript</span>
+              <span class="tech-pill">Google Flow</span>
+              <span class="tech-pill">AI Image &amp; Video Generation</span>
+            </div>
+          </div>
+
+          <div class="tech-group">
+            <span class="work-label" style="margin-bottom: 10px;">Currently Exploring</span>
+            <h3>Workflow Automation</h3>
+            <p class="tech-note">Learning visual workflow automation concepts and building early prototypes.</p>
+            <div class="tech-pills">
+              <span class="tech-pill tech-pill-explore">n8n</span>
+              <span class="tech-pill tech-pill-explore">Make</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="grid skills-grid">
+        <article class="card skill-card">
+          <span class="work-label" style="margin-bottom: 10px;">Actively Practicing</span>
+          <h3>AI Website Development</h3>
+          <p>Developing responsive static websites using HTML, CSS, JavaScript, Antigravity, and Lovable through self-initiated builds.</p>
+        </article>
+        <article class="card skill-card">
+          <span class="work-label" style="margin-bottom: 10px;">Regularly Used</span>
+          <h3>AI Prompting &amp; Workflows</h3>
+          <p>Applying ChatGPT, Gemini, Claude, and Microsoft Copilot for research, structured prompting, and productivity workflows.</p>
+        </article>
+        <article class="card skill-card">
+          <span class="work-label" style="margin-bottom: 10px;">Actively Practicing</span>
+          <h3>AI Image &amp; Video Generation</h3>
+          <p>Practicing short-form AI video and visual content creation through BE10X exercises with Google Flow and Google Vids.</p>
+        </article>
+        <article class="card skill-card">
+          <span class="work-label" style="margin-bottom: 10px;">Currently Exploring</span>
+          <h3>Automation Platforms (n8n &amp; Make)</h3>
+          <p>Exploring how visual automation tools can connect forms, AI prompts, and repetitive tasks in small business workflows.</p>
+        </article>
+        <article class="card skill-card">
+          <span class="work-label" style="margin-bottom: 10px;">Coursework &amp; Practice</span>
+          <h3>Commerce &amp; Business</h3>
+          <p>B.Com student at GNDU USFS connecting commerce fundamentals with practical AI applications and technical SEO basics.</p>
+        </article>
+        <article class="card skill-card">
+          <span class="work-label" style="margin-bottom: 10px;">Actively Practicing</span>
+          <h3>Communication &amp; Growth</h3>
+          <p>Improving business communication and sharing learning takeaways through BE10X, Clappingo, and independent study.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer footer-expanded">
+    <div class="footer-grid footer-grid-4">
+      <div class="footer-col">
+        <strong class="footer-brand">ARORAMEDIA &mdash; BY SHIV ARORA</strong>
+        <p class="footer-tagline">AI-Powered Digital Solutions Studio. Turning Artificial Intelligence into Real Business Solutions.</p>
+      </div>
+      <div class="footer-col">
+        <strong>Navigation</strong>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="skills.html">Skills</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Connect</a>
+      </div>
+      <div class="footer-col">
+        <strong>Services &amp; Work</strong>
+        <a href="index.html#services">What We Do</a>
+        <a href="index.html#projects">Featured Projects</a>
+        <a href="index.html#process">How We Work</a>
+        <a href="index.html#technologies">Technologies</a>
+        <a href="index.html#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <strong>Connect</strong>
+        <a href="contact.html">Project Inquiry Form</a>
+        <a href="https://github.com/arorashiv722008/my-first-website" target="_blank" rel="noopener">GitHub Repository</a>
+        <a href="contact.html">LinkedIn (Connect via Form)</a>
+      </div>
+    </div>
+    <p class="footer-copy">&copy; 2026 ARORAMEDIA &mdash; BY SHIV ARORA. Turning Artificial Intelligence into Real Business Solutions.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

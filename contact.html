@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact AroraMedia | Start an AI Project with Shiv Arora</title>
+  <meta name="description" content="Get in touch with Shiv Arora at AroraMedia to discuss AI Website Development, AI Automation, AI Video Production, GEO, or marketing solutions." />
+  <meta name="author" content="Shiv Arora" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#F7F7F5" />
+  <style>html{background-color:#F7F7F5}</style>
+  <link rel="canonical" href="https://aihandler.netlify.app/contact" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='40' fill='%23202020'/%3E%3Cpath d='M100 40 L114 86 L160 100 L114 114 L100 160 L86 114 L40 100 L86 86 Z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" /></noscript>
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AroraMedia" />
+  <meta property="og:title" content="Contact AroraMedia | Shiv Arora" />
+  <meta property="og:description" content="Get in touch with Shiv Arora at AroraMedia — AI-Powered Digital Solutions Studio." />
+  <meta property="og:url" content="https://aihandler.netlify.app/contact" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Contact AroraMedia | Shiv Arora" />
+  <meta name="twitter:description" content="Get in touch with Shiv Arora at AroraMedia — AI-Powered Digital Solutions Studio." />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- True 3D AroraMedia logo (rotates in 3D on scroll, nothing displayed on it) -->
+  <div class="logo-scene" aria-hidden="true">
+    <div class="logo-3d" id="logo-3d">
+      <div class="craft-ring ring-coral"></div>
+      <div class="craft-ring ring-amber"></div>
+      <div class="craft-ring ring-mint"></div>
+      <div class="craft-star"></div>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <a href="index.html" class="brand" title="ARORAMEDIA — BY SHIV ARORA">
+      <svg viewBox="0 0 200 200" class="brand-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AroraMedia logo">
+        <ellipse cx="100" cy="100" rx="68" ry="38" transform="rotate(35 100 100)" fill="none" stroke="#171717" stroke-width="16" />
+        <ellipse cx="100" cy="100" rx="68" ry="38" transform="rotate(-35 100 100)" fill="none" stroke="#737373" stroke-width="16" opacity="0.85" />
+        <ellipse cx="100" cy="100" rx="68" ry="38" transform="rotate(90 100 100)" fill="none" stroke="#A7A9AC" stroke-width="16" />
+        <path d="M100 72 L107 93 L128 100 L107 107 L100 128 L93 107 L72 100 L93 93 Z" fill="#171717" />
+      </svg>
+      <span>ARORAMEDIA</span>
+    </a>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+      <span class="nav-toggle-bars" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+    <div class="nav-menu" id="nav-menu">
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="skills.html">Skills</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="active">Connect</a>
+      </nav>
+      <div class="nav-actions">
+        <form id="site-search-form" class="nav-search">
+          <input type="search" id="site-search-input" placeholder="Search skills, tools..." aria-label="Search site" />
+          <button type="submit" class="search-btn">Search</button>
+        </form>
+        <a href="contact.html" class="btn nav-cta">Start a Project</a>
+      </div>
+    </div>
+  </header>
+
+  <div id="search-results" class="search-results" hidden></div>
+
+  <main class="container">
+    <!-- Contact Form Section (Preserves Formspree endpoint) -->
+    <section class="card form-card">
+      <span class="badge">AroraMedia &middot; Project &amp; Collaboration Inquiry</span>
+      <h1>Let's Connect</h1>
+      <p>
+        Want to collaborate on AI Website Development, AI Automation, AI Video Production, or GEO? Send a message below!
+      </p>
+
+      <form id="contact-form" class="contact-form" action="https://formspree.io/f/meagwllj" method="POST">
+        <label for="contact-name">Your Name</label>
+        <input type="text" id="contact-name" name="name" placeholder="Jordan Lee" required />
+
+        <label for="contact-email">Email Address</label>
+        <input type="email" id="contact-email" name="email" placeholder="jordan@example.com" required />
+
+        <label for="service-type">Topic / Collaboration</label>
+        <select id="service-type" name="topic" required>
+          <option value="">Select a topic...</option>
+          <option value="AI Website Development">AI Website Development</option>
+          <option value="AI Automation & Workflows">AI Automation &amp; Workflows</option>
+          <option value="AI Video Production">AI Video Production</option>
+          <option value="GEO (Generative Engine Optimization)">GEO (Generative Engine Optimization)</option>
+          <option value="AI-Powered Marketing Solutions">AI-Powered Marketing Solutions</option>
+          <option value="Business & Commerce Project">Business &amp; Commerce Project</option>
+          <option value="Networking / General">Networking / General</option>
+        </select>
+
+        <label for="contact-msg">Message</label>
+        <textarea id="contact-msg" name="message" rows="4" placeholder="Share your idea, question, or project details..." required></textarea>
+
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+
+      <p id="contact-status" class="status-msg"></p>
+    </section>
+  </main>
+
+  <footer class="footer footer-expanded">
+    <div class="footer-grid footer-grid-4">
+      <div class="footer-col">
+        <strong class="footer-brand">ARORAMEDIA &mdash; BY SHIV ARORA</strong>
+        <p class="footer-tagline">AI-Powered Digital Solutions Studio. Turning Artificial Intelligence into Real Business Solutions.</p>
+      </div>
+      <div class="footer-col">
+        <strong>Navigation</strong>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="skills.html">Skills</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Connect</a>
+      </div>
+      <div class="footer-col">
+        <strong>Services &amp; Work</strong>
+        <a href="index.html#services">What We Do</a>
+        <a href="index.html#projects">Featured Projects</a>
+        <a href="index.html#process">How We Work</a>
+        <a href="index.html#technologies">Technologies</a>
+        <a href="index.html#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <strong>Connect</strong>
+        <a href="contact.html">Project Inquiry Form</a>
+        <a href="https://github.com/arorashiv722008/my-first-website" target="_blank" rel="noopener">GitHub Repository</a>
+        <a href="contact.html">LinkedIn (Connect via Form)</a>
+      </div>
+    </div>
+    <p class="footer-copy">&copy; 2026 ARORAMEDIA &mdash; BY SHIV ARORA. Turning Artificial Intelligence into Real Business Solutions.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

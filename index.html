@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARORAMEDIA | AI-Powered Digital Solutions Studio — By Shiv Arora</title>
+  <meta name="description" content="AroraMedia by Shiv Arora builds AI websites, practical AI automation, AI video production, GEO, and AI-powered marketing solutions for growing businesses." />
+  <meta name="author" content="Shiv Arora" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#F7F7F5" />
+  <style>html{background-color:#F7F7F5}</style>
+  <link rel="canonical" href="https://aihandler.netlify.app/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='40' fill='%23202020'/%3E%3Cpath d='M100 40 L114 86 L160 100 L114 114 L100 160 L86 114 L40 100 L86 86 Z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" /></noscript>
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AroraMedia" />
+  <meta property="og:title" content="ARORAMEDIA | AI-Powered Digital Solutions Studio" />
+  <meta property="og:description" content="Smarter Websites. Intelligent Automation. Powerful Digital Experiences. By Shiv Arora." />
+  <meta property="og:url" content="https://aihandler.netlify.app/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="ARORAMEDIA | AI-Powered Digital Solutions Studio" />
+  <meta name="twitter:description" content="Smarter Websites. Intelligent Automation. Powerful Digital Experiences. By Shiv Arora." />
+
+  <!-- Structured data: helps Google and AI engines identify AroraMedia -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://aihandler.netlify.app/#website",
+        "url": "https://aihandler.netlify.app/",
+        "name": "AroraMedia",
+        "description": "AI-Powered Digital Solutions Studio — Turning Artificial Intelligence into Real Business Solutions.",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://aihandler.netlify.app/#person",
+        "name": "Shiv Arora",
+        "url": "https://aihandler.netlify.app/about",
+        "jobTitle": "Founder, AroraMedia",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "Guru Nanak Dev University"
+        },
+        "sameAs": [
+          "https://github.com/arorashiv722008"
+        ]
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://aihandler.netlify.app/#studio",
+        "name": "AroraMedia",
+        "url": "https://aihandler.netlify.app/",
+        "founder": {
+          "@id": "https://aihandler.netlify.app/#person"
+        },
+        "description": "AI Website Development, AI Automation, AI Video Production, Generative Engine Optimization (GEO), and AI-Powered Marketing Solutions.",
+        "areaServed": "IN"
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Preserved True 3D AroraMedia Logo (rotates gently on scroll) -->
+  <div class="logo-scene" aria-hidden="true">
+    <div class="logo-3d" id="logo-3d">
+      <div class="craft-ring ring-coral"></div>
+      <div class="craft-ring ring-amber"></div>
+      <div class="craft-ring ring-mint"></div>
+      <div class="craft-star"></div>
+    </div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <a href="index.html" class="brand" title="ARORAMEDIA — BY SHIV ARORA">
+      <svg viewBox="0 0 200 200" class="brand-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AroraMedia logo">
+        <ellipse cx="100" cy="100" rx="68" ry="38" transform="rotate(35 100 100)" fill="none" stroke="#171717" stroke-width="16" />
+        <ellipse cx="100" cy="100" rx="68" ry="38" transform="rotate(-35 100 100)" fill="none" stroke="#737373" stroke-width="16" opacity="0.85" />
+        <ellipse cx="100" cy="100" rx="68" ry="38" transform="rotate(90 100 100)" fill="none" stroke="#A7A9AC" stroke-width="16" />
+        <path d="M100 72 L107 93 L128 100 L107 107 L100 128 L93 107 L72 100 L93 93 Z" fill="#171717" />
+      </svg>
+      <span>ARORAMEDIA</span>
+    </a>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+      <span class="nav-toggle-bars" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+    <div class="nav-menu" id="nav-menu">
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="active">Home</a>
+        <a href="services.html">Services</a>
+        <a href="skills.html">Skills</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Connect</a>
+      </nav>
+      <div class="nav-actions">
+        <form id="site-search-form" class="nav-search">
+          <input type="search" id="site-search-input" placeholder="Search skills, tools..." aria-label="Search site" />
+          <button type="submit" class="search-btn">Search</button>
+        </form>
+        <a href="contact.html" class="btn nav-cta">Start a Project</a>
+      </div>
+    </div>
+  </header>
+
+  <div id="search-results" class="search-results" hidden></div>
+
+  <main class="container home-container">
+    <!-- 1. HERO SECTION -->
+    <section class="hero hero-split card">
+      <div class="hero-content">
+        <span class="badge">ARORAMEDIA &mdash; BY SHIV ARORA &middot; AI-Powered Digital Solutions Studio</span>
+        <h1>Turn AI Into Your <span class="accent-red">Business Advantage.</span></h1>
+        <p class="hero-subhead">Smarter Websites. Intelligent Automation. Powerful Digital Experiences.</p>
+        <p class="hero-desc">
+          AroraMedia helps businesses transform ideas into practical digital solutions through AI-powered websites, automation, creative content and emerging AI technologies.
+        </p>
+        <div class="hero-actions hero-actions-left">
+          <a href="contact.html" class="btn">Start a Project</a>
+          <a href="#projects" class="btn btn-outline">Explore Our Work</a>
+        </div>
+      </div>
+
+      <!-- Futuristic Right-Side Visual -->
+      <div class="hero-visual" aria-hidden="true">
+        <div class="visual-frame">
+          <div class="visual-header">
+            <span class="visual-dot"></span>
+            <span class="visual-title">ARORAMEDIA // DIGITAL ENGINE</span>
+          </div>
+          <div class="visual-core">
+            <div class="visual-ring visual-ring-1"></div>
+            <div class="visual-ring visual-ring-2"></div>
+            <div class="visual-node-grid">
+              <div class="v-node">
+                <span class="v-code">01</span>
+                <strong>Web Builds</strong>
+              </div>
+              <div class="v-node">
+                <span class="v-code">02</span>
+                <strong>Automation</strong>
+              </div>
+              <div class="v-node">
+                <span class="v-code">03</span>
+                <strong>AI Video</strong>
+              </div>
+              <div class="v-node">
+                <span class="v-code">04</span>
+                <strong>GEO Ready</strong>
+              </div>
+            </div>
+          </div>
+          <div class="visual-footer">
+            <span>Turning Artificial Intelligence into Real Business Solutions</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SERVICES ("What We Do") -->
+    <section id="services" class="section">
+      <p class="section-eyebrow">Capabilities</p>
+      <h2 class="section-title">What We Do</h2>
+      <p class="section-subtitle">
+        Focused digital solutions designed to help modern businesses build a sharper web presence, reduce manual work, and communicate clearly.
+      </p>
+      <div class="grid services-home-grid">
+        <article class="card service-card">
+          <div>
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2M7 9l3 3-3 3M13 15h4"/></svg>
+            </div>
+            <h3>AI Website Development</h3>
+            <p>Responsive, fast-loading websites crafted with clean HTML, CSS, JavaScript, and modern AI-assisted workflows.</p>
+            <p class="value-prop"><strong>Key Value:</strong> Clean, customisable code that you fully own.</p>
+          </div>
+          <a href="services.html#ai-websites" class="service-link">Learn More &rarr;</a>
+        </article>
+
+        <article class="card service-card">
+          <div>
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M8.5 7.5l7 7M15 6H9M18 9v6"/></svg>
+            </div>
+            <h3>AI Automation</h3>
+            <p>Practical prompt systems and workflow prototypes using tools like ChatGPT, Gemini, Claude, n8n, and Make to streamline routine tasks.</p>
+            <p class="value-prop"><strong>Key Value:</strong> Less repetitive manual work in daily operations.</p>
+          </div>
+          <a href="services.html#ai-automation" class="service-link">Learn More &rarr;</a>
+        </article>
+
+        <article class="card service-card">
+          <div>
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"/></svg>
+            </div>
+            <h3>AI Video Production</h3>
+            <p>Engaging short-form AI video concepts and visual storytelling created using Google Flow and Google Vids.</p>
+            <p class="value-prop"><strong>Key Value:</strong> Fast visual content without complex studio shoots.</p>
+          </div>
+          <a href="services.html#ai-video" class="service-link">Learn More &rarr;</a>
+        </article>
+
+        <article class="card service-card">
+          <div>
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
+            </div>
+            <h3>Generative Engine Optimization</h3>
+            <p>Structuring your website content, semantic HTML, and JSON-LD schema so search engines and AI assistants represent your brand accurately.</p>
+            <p class="value-prop"><strong>Key Value:</strong> Clearer brand visibility across search and AI tools.</p>
+          </div>
+          <a href="services.html#geo" class="service-link">Learn More &rarr;</a>
+        </article>
+
+        <article class="card service-card">
+          <div>
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l18-5v12L3 13v-2z"/><path d="M11 15l1.5 5"/></svg>
+            </div>
+            <h3>AI-Powered Marketing Solutions</h3>
+            <p>AI-assisted content messaging, landing page copy frameworks, and campaign ideation tailored for small business positioning.</p>
+            <p class="value-prop"><strong>Key Value:</strong> Consistent, conversion-focused messaging built faster.</p>
+          </div>
+          <a href="services.html#ai-marketing" class="service-link">Learn More &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. WHY ARORAMEDIA? -->
+    <section id="why-ai-handler" class="section">
+      <p class="section-eyebrow">Our Edge</p>
+      <h2 class="section-title">Why AroraMedia?</h2>
+      <div class="grid why-grid">
+        <article class="card why-card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5L12 2z"/></svg>
+          </div>
+          <h3>AI-First Approach</h3>
+          <p>Every build leverages modern AI workflows from initial ideation through execution to move faster without sacrificing quality.</p>
+        </article>
+
+        <article class="card why-card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20h18M5 16v-4M10 16V8M15 16v-6M20 16V4"/></svg>
+          </div>
+          <h3>Business-Oriented Solutions</h3>
+          <p>Grounded in commerce thinking—focusing on clarity, customer trust, and practical utility rather than tech for its own sake.</p>
+        </article>
+
+        <article class="card why-card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/></svg>
+          </div>
+          <h3>Modern Technology</h3>
+          <p>Clean, lightweight web architecture paired with current AI models and generative tools that keep your site fast and maintainable.</p>
+        </article>
+
+        <article class="card why-card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+          </div>
+          <h3>Creative Problem-Solving</h3>
+          <p>Combining visual storytelling, structured prompting, and clean UI design to solve everyday communication challenges.</p>
+        </article>
+
+        <article class="card why-card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M14.5 9a2.5 2.5 0 0 0-5 0c0 2 5 2 5 4.5a2.5 2.5 0 0 1-5 0M12 6v12"/></svg>
+          </div>
+          <h3>Cost-Conscious Solutions</h3>
+          <p>Lean static hosting and practical scope mean small businesses get real digital capability without inflated agency retainers.</p>
+        </article>
+
+        <article class="card why-card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+          </div>
+          <h3>Personalised Project Development</h3>
+          <p>You collaborate directly with Shiv Arora from discovery to delivery—every layout, prompt, and workflow is tailored to your idea.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. FEATURED PROJECTS -->
+    <section id="projects" class="section">
+      <p class="section-eyebrow">Showcase</p>
+      <h2 class="section-title">Featured Projects &amp; Demonstrations</h2>
+      <p class="section-subtitle">
+        A transparent look at concepts, personal builds, learning exercises, and workflow demonstrations. None of these are presented as paid client case studies.
+      </p>
+      <div class="grid projects-grid">
+        <article class="card project-card">
+          <div class="project-visual pv-video" aria-hidden="true">
+            <div class="pv-window">
+              <span class="pv-bar"></span>
+              <span class="pv-tag">GOOGLE FLOW</span>
+              <div class="pv-play">&#9654;</div>
+            </div>
+          </div>
+          <span class="work-label">Learning Exercise</span>
+          <h3>Google Flow Video Projects</h3>
+          <p>AI-generated short video and visual prompt exercises practiced through BE10X training using Google Flow and Google Vids.</p>
+          <a href="services.html" class="service-link">View Video Capabilities &rarr;</a>
+        </article>
+
+        <article class="card project-card">
+          <div class="project-visual pv-auto" aria-hidden="true">
+            <div class="pv-window">
+              <span class="pv-bar"></span>
+              <span class="pv-tag">WORKFLOW DEMO</span>
+              <div class="pv-nodes"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <span class="work-label">Demonstration</span>
+          <h3>AI Automation Demonstrations</h3>
+          <p>Hands-on workflow demonstrations combining structured LLM prompting, study productivity systems, and n8n/Make automation prototypes.</p>
+          <a href="skills.html" class="service-link">Explore Skills &amp; Tools &rarr;</a>
+        </article>
+
+        <article class="card project-card">
+          <div class="project-visual pv-studio" aria-hidden="true">
+            <div class="pv-window">
+              <span class="pv-bar"></span>
+              <span class="pv-tag">LIVE BUILD</span>
+              <div class="pv-lines"><span></span><span></span></div>
+            </div>
+          </div>
+          <span class="work-label">Personal Project</span>
+          <h3>AroraMedia Website</h3>
+          <p>My own 5-page static studio website built with HTML5, CSS3, Vanilla JS, a CSS 3D emblem, live search, Formspree integration, and GEO schema.</p>
+          <a href="https://github.com/arorashiv722008/my-first-website" target="_blank" rel="noopener" class="service-link">View GitHub Source &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. HOW WE WORK -->
+    <section id="process" class="section">
+      <p class="section-eyebrow">Workflow</p>
+      <h2 class="section-title">How We Work</h2>
+      <div class="grid process-grid">
+        <article class="card process-card">
+          <span class="pillar-num">01 &middot; Discover</span>
+          <h3>Understand the Goal</h3>
+          <p>We review your business idea, target audience, and practical requirements to define a clear, realistic scope.</p>
+        </article>
+        <article class="card process-card">
+          <span class="pillar-num">02 &middot; Strategise</span>
+          <h3>Plan Structure &amp; AI</h3>
+          <p>We map out the page layout, messaging, visual direction, and the right AI tools or workflows for the job.</p>
+        </article>
+        <article class="card process-card">
+          <span class="pillar-num">03 &middot; Create</span>
+          <h3>Build &amp; Refine</h3>
+          <p>I craft the website, video concepts, or automation demo cleanly—testing across desktop and mobile as we go.</p>
+        </article>
+        <article class="card process-card">
+          <span class="pillar-num">04 &middot; Deliver</span>
+          <h3>Launch &amp; Handover</h3>
+          <p>Your project goes live with clean files, transparent documentation, and complete ownership in your hands.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. TECHNOLOGIES + Preserved Interactive Learning Philosophy -->
+    <section id="technologies" class="section">
+      <p class="section-eyebrow">Stack &amp; Learning</p>
+      <h2 class="section-title">Technologies &amp; Tools</h2>
+      <div class="card">
+        <div class="tech-groups">
+          <div class="tech-group">
+            <h3>Regularly Used</h3>
+            <p class="tech-note">Tools I actively use across websites, prompting, video, and deployment.</p>
+            <div class="tech-pills">
+              <span class="tech-pill">ChatGPT</span>
+              <span class="tech-pill">Gemini</span>
+              <span class="tech-pill">Claude</span>
+              <span class="tech-pill">Microsoft Copilot</span>
+              <span class="tech-pill">Google Flow</span>
+              <span class="tech-pill">HTML</span>
+              <span class="tech-pill">CSS</span>
+              <span class="tech-pill">JavaScript</span>
+              <span class="tech-pill">Netlify</span>
+            </div>
+          </div>
+
+          <div class="tech-group">
+            <h3>Currently Exploring</h3>
+            <p class="tech-note">Automation platforms I am actively learning and prototyping with.</p>
+            <div class="tech-pills">
+              <span class="tech-pill tech-pill-explore">n8n</span>
+              <span class="tech-pill tech-pill-explore">Make</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preserved Interactive Learning Philosophy -->
+        <div class="info-box" id="learning-philosophy" style="margin-top: 28px;">
+          <h2>Interactive Learning Philosophy &mdash; Click Any Area</h2>
+          <div class="tags" id="topic-buttons">
+            <button type="button" class="tag-btn active" data-topic="ai">Artificial Intelligence</button>
+            <button type="button" class="tag-btn" data-topic="video">AI Video Production</button>
+            <button type="button" class="tag-btn" data-topic="web">AI Website Development</button>
+            <button type="button" class="tag-btn" data-topic="study">B.Com Study Workflows</button>
+            <button type="button" class="tag-btn" data-topic="business">Commerce &amp; Growth</button>
+            <button type="button" class="tag-btn" data-topic="digital">Continuous Upskilling</button>
+          </div>
+
+          <div id="topic-detail" class="topic-detail">
+            <h3 id="detail-title">Artificial Intelligence</h3>
+            <p id="detail-desc">
+              Practicing structured prompting, research, and everyday problem-solving to work smarter and faster.
+            </p>
+            <p id="detail-tools" class="detail-tools">
+              <strong>Tools &amp; Platforms:</strong> ChatGPT, Gemini, Claude
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FOUNDER INTRODUCTION -->
+    <section id="founder" class="section">
+      <p class="section-eyebrow">Leadership</p>
+      <h2 class="section-title">Meet the Founder</h2>
+      <div class="card founder-card">
+        <div class="founder-avatar" aria-hidden="true">SA</div>
+        <div class="founder-bio">
+          <span class="work-label">Founder, AroraMedia</span>
+          <h3>Shiv Arora</h3>
+          <p>
+            I am a B.Com student at <strong>GNDU USFS</strong> building <strong>AroraMedia</strong>, an AI-Powered Digital Solutions Studio at the intersection of commerce, artificial intelligence, and digital innovation. Alongside my commerce studies, I have learned AI workflows and AI video generation through <strong>BE10X</strong> and strengthened my communication skills with <strong>Clappingo</strong>.
+          </p>
+          <p>
+            My focus is simple: understand how real businesses operate, apply modern AI tools thoughtfully, and turn practical ideas into clean websites, videos, and workflows without unnecessary complexity.
+          </p>
+          <div class="hero-actions hero-actions-left">
+            <a href="about.html" class="btn btn-outline">Read Full Story &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CALL TO ACTION -->
+    <section id="cta" class="section">
+      <div class="card cta-banner">
+        <span class="badge">Let's Build Together</span>
+        <h2 style="margin-top: 14px;">Have an Idea? Let's Make It Happen.</h2>
+        <p>
+          Whether you need a modern website, an AI video concept, or help organising an AI workflow, share your idea and we'll map out the next step.
+        </p>
+        <div class="hero-actions">
+          <a href="contact.html" class="btn">Discuss Your Project</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. FAQ -->
+    <section id="faq" class="section">
+      <p class="section-eyebrow">Answers</p>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item card">
+          <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-1">
+            <span>What services does AroraMedia offer?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div id="faq-1" class="faq-answer" hidden>
+            <p>AroraMedia focuses on AI Website Development, AI Automation &amp; Workflows, AI Video Production (Google Flow &amp; Google Vids), Generative Engine Optimization (GEO), and AI-assisted marketing copy.</p>
+          </div>
+        </div>
+
+        <div class="faq-item card">
+          <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-2">
+            <span>How can I request a website?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div id="faq-2" class="faq-answer" hidden>
+            <p>Click <a href="contact.html">Start a Project</a> or visit the Connect page, select "AI Website Development", and share a brief description of your business and goals.</p>
+          </div>
+        </div>
+
+        <div class="faq-item card">
+          <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-3">
+            <span>How much does a project cost?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div id="faq-3" class="faq-answer" hidden>
+            <p>Pricing depends on the scope, number of pages, and features you need. Because every project is tailored, I share a clear, cost-conscious estimate only after reviewing your requirements.</p>
+          </div>
+        </div>
+
+        <div class="faq-item card">
+          <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-4">
+            <span>How long does a website take?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div id="faq-4" class="faq-answer" hidden>
+            <p>Timelines vary based on complexity and how quickly content and feedback are shared. Once we scope your project, I provide a realistic schedule rather than making unrealistic promises.</p>
+          </div>
+        </div>
+
+        <div class="faq-item card">
+          <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-5">
+            <span>Can you automate repetitive business tasks?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div id="faq-5" class="faq-answer" hidden>
+            <p>Yes—we can design structured AI prompt workflows for daily writing, research, and admin tasks, and explore visual workflow prototypes using platforms like n8n and Make where appropriate.</p>
+          </div>
+        </div>
+
+        <div class="faq-item card">
+          <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-6">
+            <span>Do you create AI-generated videos?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div id="faq-6" class="faq-answer" hidden>
+            <p>Yes. Trained through BE10X, I create AI-assisted short-form video concepts and visual content using Google Flow and Google Vids.</p>
+          </div>
+        </div>
+
+        <div class="faq-item card">
+          <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-7">
+            <span>What is Generative Engine Optimization?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div id="faq-7" class="faq-answer" hidden>
+            <p>Generative Engine Optimization (GEO) means structuring your website's copy, semantic HTML, sitemaps, and JSON-LD schema so both search engines and AI assistants can accurately read and summarise your business.</p>
+          </div>
+        </div>
+
+        <div class="faq-item card">
+          <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-8">
+            <span>How can someone discuss a project?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div id="faq-8" class="faq-answer" hidden>
+            <p>Use the inquiry form on the <a href="contact.html">Connect page</a>—every submission goes directly through our Formspree integration so we can follow up with you.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. FOOTER -->
+  <footer class="footer footer-expanded">
+    <div class="footer-grid footer-grid-4">
+      <div class="footer-col">
+        <strong class="footer-brand">ARORAMEDIA &mdash; BY SHIV ARORA</strong>
+        <p class="footer-tagline">AI-Powered Digital Solutions Studio. Turning Artificial Intelligence into Real Business Solutions.</p>
+      </div>
+      <div class="footer-col">
+        <strong>Navigation</strong>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="skills.html">Skills</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Connect</a>
+      </div>
+      <div class="footer-col">
+        <strong>Services &amp; Work</strong>
+        <a href="#services">What We Do</a>
+        <a href="#projects">Featured Projects</a>
+        <a href="#process">How We Work</a>
+        <a href="#technologies">Technologies</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <strong>Connect</strong>
+        <a href="contact.html">Project Inquiry Form</a>
+        <a href="https://github.com/arorashiv722008/my-first-website" target="_blank" rel="noopener">GitHub Repository</a>
+        <a href="contact.html">LinkedIn (Connect via Form)</a>
+      </div>
+    </div>
+    <p class="footer-copy">&copy; 2026 ARORAMEDIA &mdash; BY SHIV ARORA. Turning Artificial Intelligence into Real Business Solutions.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
