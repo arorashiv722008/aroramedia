@@ -1,23 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://aroramedia.in/</loc>
+    <loc>https://www.aroramedia.in/</loc>
+    <lastmod>2026-12-10</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://aroramedia.in/services</loc>
+    <loc>https://www.aroramedia.in/services</loc>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aroramedia.in/skills</loc>
+    <loc>https://www.aroramedia.in/skills</loc>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aroramedia.in/about</loc>
+    <loc>https://www.aroramedia.in/about</loc>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aroramedia.in/contact</loc>
+    <loc>https://www.aroramedia.in/contact</loc>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.6</priority>
   </url>
 </urlset>

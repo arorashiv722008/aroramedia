@@ -76,7 +76,7 @@ body {
 }
 
 /* Typography Hierarchy */
-h1, h2, h3, .brand {
+h1, h2, h3, h4, .brand {
   font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -779,7 +779,9 @@ button:disabled,
   flex-direction: column;
 }
 
+.service-card h2,
 .service-card h3,
+.skill-card h2,
 .skill-card h3,
 .work-card h3,
 .process-card h3,
@@ -953,6 +955,7 @@ button:disabled,
   gap: 24px;
 }
 
+.tech-group h2,
 .tech-group h3 {
   font-size: 1.08rem;
   margin-bottom: 4px;
@@ -1000,7 +1003,8 @@ button:disabled,
   border-radius: var(--radius-md);
 }
 
-.info-box h2 {
+.info-box h2,
+.info-box h3 {
   font-size: 1.12rem;
   margin-bottom: 12px;
   color: var(--text-primary);
@@ -1119,7 +1123,8 @@ button:disabled,
   border-radius: var(--radius-sm);
 }
 
-.topic-detail h3 {
+.topic-detail h3,
+.topic-detail h4 {
   font-size: 1.08rem;
   margin-bottom: 6px;
   color: var(--text-primary);
