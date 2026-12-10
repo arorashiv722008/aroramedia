@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://aihandler.netlify.app/</loc>
+    <loc>https://aroramedia.in/</loc>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://aihandler.netlify.app/services</loc>
+    <loc>https://aroramedia.in/services</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aihandler.netlify.app/skills</loc>
+    <loc>https://aroramedia.in/skills</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aihandler.netlify.app/about</loc>
+    <loc>https://aroramedia.in/about</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aihandler.netlify.app/contact</loc>
+    <loc>https://aroramedia.in/contact</loc>
     <priority>0.6</priority>
   </url>
 </urlset>

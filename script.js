@@ -1,7 +1,16 @@
-// 0. Responsive Hamburger Navigation
+// 0. Responsive Hamburger Navigation & Scroll Shadow
 const navbar = document.querySelector(".navbar");
 const navToggle = document.getElementById("nav-toggle");
 const navMenu = document.getElementById("nav-menu");
+const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+if (navbar) {
+  const updateNavbarShadow = () => {
+    navbar.classList.toggle("navbar--scrolled", window.scrollY > 12);
+  };
+  updateNavbarShadow();
+  window.addEventListener("scroll", updateNavbarShadow, { passive: true });
+}
 
 const setMenuOpen = (isOpen, { restoreFocus = false } = {}) => {
   if (!navbar || !navToggle || !navMenu) return;
@@ -170,9 +179,12 @@ if (searchForm && searchResults) {
 
 // 2. Gently rotate and float the 3D AroraMedia Logo as you scroll (respects reduced-motion)
 const logo3d = document.getElementById("logo-3d");
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-if (logo3d && !prefersReducedMotion) {
-  window.addEventListener("scroll", () => {
+if (logo3d) {
+  const updateLogo3d = () => {
+    if (reducedMotionQuery.matches) {
+      logo3d.style.transform = "";
+      return;
+    }
     const scrollY = window.scrollY;
     const rotateX = -12 + scrollY * 0.18;
     const rotateY = 22 + scrollY * 0.35;
@@ -180,11 +192,14 @@ if (logo3d && !prefersReducedMotion) {
     const moveY = Math.sin(scrollY * 0.004) * 20;
 
     logo3d.style.transform = `translateY(${moveY}px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) rotateZ(${rotateZ}deg)`;
-  });
+  };
+
+  window.addEventListener("scroll", updateLogo3d, { passive: true });
 }
 
 // 3. Interactive Learning Philosophy buttons on the Home page
 const topicButtons = document.querySelectorAll(".tag-btn");
+const topicDetail = document.getElementById("topic-detail");
 const detailTitle = document.getElementById("detail-title");
 const detailDesc = document.getElementById("detail-desc");
 const detailTools = document.getElementById("detail-tools");
@@ -233,14 +248,70 @@ if (topicButtons.length > 0 && detailTitle) {
         detailTitle.textContent = data.title;
         detailDesc.textContent = data.desc;
         detailTools.innerHTML = `<strong>Tools &amp; Platforms:</strong> ${data.tools}`;
+        if (topicDetail && !reducedMotionQuery.matches) {
+          topicDetail.classList.remove("is-updating");
+          void topicDetail.offsetWidth;
+          topicDetail.classList.add("is-updating");
+        }
       }
     });
   });
 }
 
-// 4. Accessible FAQ Accordion on Homepage
+// 4. Accessible FAQ Accordion on Homepage (smooth open/close transitions)
 const faqButtons = document.querySelectorAll(".faq-question");
 if (faqButtons.length > 0) {
+  const faqCloseState = new WeakMap();
+
+  const clearPendingClose = (answer) => {
+    const state = faqCloseState.get(answer);
+    if (!state) return;
+    window.clearTimeout(state.timerId);
+    answer.removeEventListener("transitionend", state.onTransitionEnd);
+    faqCloseState.delete(answer);
+  };
+
+  const openFaq = (btn, answer) => {
+    clearPendingClose(answer);
+    btn.setAttribute("aria-expanded", "true");
+    answer.hidden = false;
+    if (reducedMotionQuery.matches) {
+      answer.classList.add("is-open");
+      return;
+    }
+    void answer.offsetHeight;
+    answer.classList.add("is-open");
+  };
+
+  const closeFaq = (btn, answer) => {
+    clearPendingClose(answer);
+    btn.setAttribute("aria-expanded", "false");
+    answer.classList.remove("is-open");
+
+    if (answer.hidden) return;
+    if (reducedMotionQuery.matches) {
+      answer.hidden = true;
+      return;
+    }
+
+    const finalizeClose = () => {
+      clearPendingClose(answer);
+      if (btn.getAttribute("aria-expanded") !== "true") {
+        answer.hidden = true;
+      }
+    };
+
+    const onTransitionEnd = (event) => {
+      if (event.target === answer && event.propertyName === "grid-template-rows") {
+        finalizeClose();
+      }
+    };
+
+    const timerId = window.setTimeout(finalizeClose, 360);
+    faqCloseState.set(answer, { timerId, onTransitionEnd });
+    answer.addEventListener("transitionend", onTransitionEnd);
+  };
+
   faqButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       const isExpanded = btn.getAttribute("aria-expanded") === "true";
@@ -249,18 +320,148 @@ if (faqButtons.length > 0) {
 
       // Collapse other items for clean reading
       faqButtons.forEach((otherBtn) => {
-        otherBtn.setAttribute("aria-expanded", "false");
+        if (otherBtn === btn) return;
         const otherId = otherBtn.getAttribute("aria-controls");
         const otherAns = otherId ? document.getElementById(otherId) : null;
-        if (otherAns) otherAns.hidden = true;
+        if (otherAns && (otherBtn.getAttribute("aria-expanded") === "true" || !otherAns.hidden)) {
+          closeFaq(otherBtn, otherAns);
+        } else {
+          otherBtn.setAttribute("aria-expanded", "false");
+        }
       });
 
-      if (!isExpanded && answer) {
-        btn.setAttribute("aria-expanded", "true");
-        answer.hidden = false;
+      if (!answer) return;
+      if (isExpanded) {
+        closeFaq(btn, answer);
+      } else {
+        openFaq(btn, answer);
       }
     });
   });
+}
+
+// 4b. Subtle Scroll Reveal System (content remains visible if JS fails)
+const revealSelectors = [
+  ".section > .section-eyebrow",
+  ".section > .section-title",
+  ".section > .section-subtitle",
+  ".section .grid > .card",
+  ".section > .card",
+  ".faq-item",
+  ".about-card .info-box"
+];
+const revealTargets = Array.from(document.querySelectorAll(revealSelectors.join(", ")));
+
+if (revealTargets.length > 0 && "IntersectionObserver" in window && !reducedMotionQuery.matches) {
+  const revealElement = (el, delay = 0) => {
+    if (el.classList.contains("is-visible")) return;
+    if (delay > 0) {
+      el.style.setProperty("--reveal-delay", `${delay}ms`);
+    }
+    el.classList.add("is-revealing", "is-visible");
+    window.setTimeout(() => {
+      el.classList.remove("is-revealing");
+      el.style.removeProperty("--reveal-delay");
+    }, 500 + delay);
+  };
+
+  let pendingReveal = [];
+  const viewportCutoff = window.innerHeight * 0.96;
+
+  revealTargets.forEach((el) => {
+    el.classList.add("reveal-item");
+    const rect = el.getBoundingClientRect();
+    if (rect.top < viewportCutoff) {
+      el.classList.add("is-visible");
+    } else {
+      pendingReveal.push(el);
+    }
+  });
+
+  if (pendingReveal.length > 0) {
+    document.documentElement.classList.add("reveal-ready");
+
+    let revealRaf = 0;
+    const cleanupIfAllRevealed = () => {
+      pendingReveal = pendingReveal.filter((el) => !el.classList.contains("is-visible"));
+      if (pendingReveal.length === 0) {
+        revealObserver.disconnect();
+        window.removeEventListener("scroll", onRevealScroll);
+        window.removeEventListener("hashchange", syncVisibleReveals);
+      }
+    };
+
+    const syncVisibleReveals = () => {
+      const cutoff = window.innerHeight * 0.96;
+      let batchIndex = 0;
+      pendingReveal.forEach((el) => {
+        if (el.classList.contains("is-visible")) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.bottom < 0) {
+          // Skipped during fast scroll or hash jump: show immediately without delay
+          el.classList.add("is-visible");
+          revealObserver.unobserve(el);
+        } else if (rect.top < cutoff) {
+          const delay = Math.min(batchIndex * 50, 150);
+          batchIndex += 1;
+          revealElement(el, delay);
+          revealObserver.unobserve(el);
+        }
+      });
+      cleanupIfAllRevealed();
+    };
+
+    const onRevealScroll = () => {
+      if (revealRaf) return;
+      revealRaf = window.requestAnimationFrame(() => {
+        revealRaf = 0;
+        syncVisibleReveals();
+      });
+    };
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        let batchIndex = 0;
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const delay = Math.min(batchIndex * 50, 150);
+          batchIndex += 1;
+          revealElement(entry.target, delay);
+          revealObserver.unobserve(entry.target);
+        });
+        syncVisibleReveals();
+      },
+      {
+        threshold: 0.08,
+        rootMargin: "0px 0px -24px 0px"
+      }
+    );
+
+    pendingReveal.forEach((el) => revealObserver.observe(el));
+    window.addEventListener("scroll", onRevealScroll, { passive: true });
+    window.addEventListener("hashchange", syncVisibleReveals);
+    window.addEventListener("load", syncVisibleReveals, { once: true });
+
+    const handleMotionPreferenceChange = (event) => {
+      if (!event.matches) return;
+      revealObserver.disconnect();
+      window.removeEventListener("scroll", onRevealScroll);
+      window.removeEventListener("hashchange", syncVisibleReveals);
+      document.documentElement.classList.remove("reveal-ready");
+      pendingReveal.forEach((el) => {
+        el.classList.remove("is-revealing");
+        el.classList.add("is-visible");
+        el.style.removeProperty("--reveal-delay");
+      });
+      pendingReveal = [];
+    };
+
+    if (typeof reducedMotionQuery.addEventListener === "function") {
+      reducedMotionQuery.addEventListener("change", handleMotionPreferenceChange);
+    } else if (typeof reducedMotionQuery.addListener === "function") {
+      reducedMotionQuery.addListener(handleMotionPreferenceChange);
+    }
+  }
 }
 
 // 5. Connect / Formspree form handling (preserves existing endpoint)
