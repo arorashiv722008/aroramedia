@@ -69,7 +69,7 @@ if (navbar && navToggle && navMenu) {
   }
 }
 
-// 1. Gently rotate and float the 3D AroraMedia Logo as you scroll (respects reduced-motion)
+// 1. Gently rotate and float the 3D Arora Media Logo as you scroll (respects reduced-motion)
 const logo3d = document.getElementById("logo-3d");
 if (logo3d) {
   const updateLogo3d = () => {
@@ -89,62 +89,58 @@ if (logo3d) {
   window.addEventListener("scroll", updateLogo3d, { passive: true });
 }
 
-// 3. Interactive Learning Philosophy buttons on the Home page
-const topicButtons = document.querySelectorAll(".tag-btn");
-const topicDetail = document.getElementById("topic-detail");
-const detailTitle = document.getElementById("detail-title");
-const detailDesc = document.getElementById("detail-desc");
-const detailTools = document.getElementById("detail-tools");
+// 3. Interactive Learning Philosophy tabs on the Home page (progressive enhancement)
+const topicTablist = document.getElementById("topic-buttons");
+const topicButtons = topicTablist ? Array.from(topicTablist.querySelectorAll('.tag-btn[role="tab"]')) : [];
 
-const topicDetails = {
-  ai: {
-    title: "Artificial Intelligence",
-    desc: "Practicing structured prompting, research, and everyday problem-solving to work smarter and faster.",
-    tools: "ChatGPT, Gemini, Claude"
-  },
-  video: {
-    title: "AI Creative Design",
-    desc: "Learned through BE10X—actively creating AI-generated videos and visual content for storytelling and projects.",
-    tools: "Google Flow, Google Vids"
-  },
-  web: {
-    title: "AI Digital Craftsmanship",
-    desc: "Designing and handcrafting real, responsive websites from scratch with AI coding assistants.",
-    tools: "Antigravity, Lovable, HTML, CSS, JavaScript"
-  },
-  study: {
-    title: "B.Com Study Workflows",
-    desc: "Building faster study, research, and note-taking workflows to learn commerce concepts more effectively at GNDU USFS.",
-    tools: "ChatGPT, Gemini, Claude"
-  },
-  business: {
-    title: "Business Applications of AI",
-    desc: "Connecting commerce fundamentals with AI automation to solve practical, real-world business problems.",
-    tools: "AI Workflows & Productivity Systems"
-  },
-  digital: {
-    title: "Continuous Upskilling",
-    desc: "Continuously upgrading my AI, business workflow, and communication skills and sharing daily takeaways.",
-    tools: "BE10X, Clappingo, LinkedIn"
-  }
-};
+if (topicButtons.length > 0) {
+  const activateTopicTab = (targetBtn, { moveFocus = false, animate = true } = {}) => {
+    topicButtons.forEach((btn) => {
+      const isActive = btn === targetBtn;
+      const panelId = btn.getAttribute("aria-controls");
+      const panel = panelId ? document.getElementById(panelId) : null;
 
-if (topicButtons.length > 0 && detailTitle) {
-  topicButtons.forEach((btn) => {
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-selected", String(isActive));
+      btn.setAttribute("tabindex", isActive ? "0" : "-1");
+
+      if (!panel) return;
+      panel.hidden = !isActive;
+      panel.classList.remove("is-updating");
+      if (isActive && animate && !reducedMotionQuery.matches) {
+        void panel.offsetWidth;
+        panel.classList.add("is-updating");
+      }
+    });
+
+    if (moveFocus) {
+      targetBtn.focus();
+    }
+  };
+
+  const initialTab = topicButtons.find((btn) => btn.getAttribute("aria-selected") === "true") || topicButtons[0];
+  activateTopicTab(initialTab, { animate: false });
+
+  topicButtons.forEach((btn, index) => {
     btn.addEventListener("click", () => {
-      topicButtons.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
+      activateTopicTab(btn);
+    });
 
-      const data = topicDetails[btn.dataset.topic];
-      if (data) {
-        detailTitle.textContent = data.title;
-        detailDesc.textContent = data.desc;
-        detailTools.innerHTML = `<strong>Tools &amp; Platforms:</strong> ${data.tools}`;
-        if (topicDetail && !reducedMotionQuery.matches) {
-          topicDetail.classList.remove("is-updating");
-          void topicDetail.offsetWidth;
-          topicDetail.classList.add("is-updating");
-        }
+    btn.addEventListener("keydown", (event) => {
+      let nextIndex = null;
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+        nextIndex = (index + 1) % topicButtons.length;
+      } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+        nextIndex = (index - 1 + topicButtons.length) % topicButtons.length;
+      } else if (event.key === "Home") {
+        nextIndex = 0;
+      } else if (event.key === "End") {
+        nextIndex = topicButtons.length - 1;
+      }
+
+      if (nextIndex !== null) {
+        event.preventDefault();
+        activateTopicTab(topicButtons[nextIndex], { moveFocus: true });
       }
     });
   });
